@@ -1,17 +1,32 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, LayoutDashboard, LogOut, Menu, X } from "lucide-react";
+import { logout } from "@/app/login/actions";
+import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 
 const links = [
-  { label: "Work", href: "#work" },
-  { label: "Films", href: "#films" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
+  { label: "Work", href: "/#work" },
+  { label: "Portfolio", href: "/portfolio" },
+  { label: "Gallery", href: "/image/gallery" },
+  { label: "Films", href: "/video" },
+  { label: "About", href: "/profile" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const [signedIn, setSignedIn] = useState(false);
+
+  useEffect(() => {
+    if (!isSupabaseConfigured) return;
+    const {
+      data: { subscription },
+    } = createClient().auth.onAuthStateChange((_event, session) => {
+      setSignedIn(!!session);
+    });
+    return () => subscription.unsubscribe();
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -39,7 +54,7 @@ export function SiteHeader() {
 
       <div className="relative mx-auto flex h-20 w-full max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:h-24 lg:px-12">
         <a
-          href="#top"
+          href="/"
           className="flex items-center gap-3"
           aria-label="Bithi Farhana Islam — home"
         >
@@ -53,7 +68,7 @@ export function SiteHeader() {
 
         <nav
           aria-label="Primary"
-          className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-9 md:flex"
+          className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-7 lg:flex"
         >
           {links.map((link) => (
             <a
@@ -68,6 +83,26 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-3">
+          {signedIn ? (
+            <>
+              <a
+                href="/dashboard"
+                aria-label="Dashboard"
+                className="inline-flex size-10 items-center justify-center rounded-full border border-ivory/20 text-ivory transition-colors hover:border-coral hover:text-coral"
+              >
+                <LayoutDashboard className="size-4" strokeWidth={1.5} />
+              </a>
+              <form action={logout}>
+                <button
+                  type="submit"
+                  aria-label="Sign out"
+                  className="inline-flex size-10 items-center justify-center rounded-full border border-ivory/20 text-ivory transition-colors hover:border-coral hover:text-coral"
+                >
+                  <LogOut className="size-4" strokeWidth={1.5} />
+                </button>
+              </form>
+            </>
+          ) : null}
           <a
             href="mailto:hello@bithifarhana.com?subject=Project%20enquiry"
             className="group hidden h-10 items-center gap-2 rounded-full border border-ivory/20 px-5 text-[10px] uppercase tracking-[0.2em] text-ivory/80 transition-colors hover:border-coral hover:bg-coral hover:text-ink sm:inline-flex"
@@ -82,7 +117,7 @@ export function SiteHeader() {
             aria-label="Open menu"
             aria-expanded={open}
             aria-controls="mobile-nav"
-            className="inline-flex size-11 items-center justify-center rounded-full border border-ivory/20 text-ivory transition-colors hover:border-coral hover:text-coral md:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-full border border-ivory/20 text-ivory transition-colors hover:border-coral hover:text-coral lg:hidden"
           >
             <Menu className="size-5" strokeWidth={1.5} />
           </button>
@@ -95,7 +130,7 @@ export function SiteHeader() {
           role="dialog"
           aria-modal="true"
           aria-label="Site menu"
-          className="fixed inset-0 z-[60] flex flex-col bg-ink/95 backdrop-blur-2xl md:hidden"
+          className="fixed inset-0 z-[60] flex flex-col bg-ink/95 backdrop-blur-2xl lg:hidden"
         >
           <div className="grain pointer-events-none absolute inset-0 opacity-[0.08]" />
 

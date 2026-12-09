@@ -1,10 +1,12 @@
 import { ArrowUpRight } from "lucide-react";
 
 const exploreLinks = [
-  { label: "Work", href: "#work" },
-  { label: "Films", href: "#films" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
+  { label: "Work", href: "/#work" },
+  { label: "Portfolio", href: "/portfolio" },
+  { label: "Gallery", href: "/image/gallery" },
+  { label: "Films", href: "/video" },
+  { label: "About", href: "/profile" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 const socialLinks = [
@@ -53,7 +55,7 @@ export function SiteFooter() {
         <div className="grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8 lg:py-14">
           <div className="sm:col-span-2 lg:col-span-5">
             <a
-              href="#top"
+              href="/"
               className="group inline-flex items-center gap-2.5"
               aria-label="Bithi Farhana Islam — home"
             >
@@ -122,7 +124,12 @@ export function SiteFooter() {
 
       <div className="relative border-t border-ivory/10">
         <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-3 px-5 py-6 text-[9px] tracking-[0.22em] text-ivory/35 uppercase sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
-          <p>© 2026 Bithi Farhana Islam. All rights reserved.</p>
+          <p>
+            © 2026 Bithi Farhana Islam. All rights reserved.{" "}
+            <a href="/login" className="ml-3 hover:text-coral">
+              Studio login
+            </a>
+          </p>
           <p className="flex items-center gap-2">
             Dhaka · Bangladesh
             <span className="size-1 rounded-full bg-coral/60" />

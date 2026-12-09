@@ -15,6 +15,11 @@
   --color-ivory: var(--ivory);
   --color-coral: var(--coral);
   --color-hairline: var(--hairline);
+  --color-bg: var(--ink);
+  --color-cream: var(--ivory);
+  --color-gold: var(--coral);
+  --color-gold-light: #efb4a2;
+  --font-serif: var(--font-inter);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -222,4 +227,122 @@
   .fan-card {
     transition: none !important;
   }
+}
+
+@keyframes glass-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes glass-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes slide-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.animate-glass-fade {
+  animation: glass-fade 0.25s ease-out;
+}
+.animate-glass-scale {
+  animation: glass-scale 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.animate-panel-in {
+  animation: panel-in 0.4s ease-out;
+}
+.animate-slide-fade {
+  animation: slide-fade 0.35s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-glass-fade,
+  .animate-glass-scale,
+  .animate-panel-in,
+  .animate-slide-fade {
+    animation: none;
+  }
+}
+@keyframes upload-bar {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+.animate-upload-bar {
+  animation: upload-bar 1.2s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-upload-bar {
+    animation: none;
+  }
+}
+.animate-fade-in {
+  animation: fade-in 0.25s ease-out;
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee-scroll 45s linear infinite;
+}
+.marquee-track:hover,
+.marquee-track:focus-within {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+/* Chrome autofill paints its own light background and dark text —
+   keep the site's dark input surface and cream text instead. */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus {
+  -webkit-text-fill-color: #f3ece4;
+  caret-color: #f3ece4;
+  -webkit-box-shadow: 0 0 0 1000px #14100e inset;
+  box-shadow: 0 0 0 1000px #14100e inset;
+  transition: background-color 9999s ease-out 0s;
 }
