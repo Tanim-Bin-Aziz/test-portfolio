@@ -10,6 +10,7 @@ import {
   Image as ImageIcon,
   LayoutGrid,
   MessageSquareHeart,
+  Shirt,
   Video,
 } from "lucide-react";
 
@@ -18,6 +19,7 @@ const navItems = [
   { name: "Reviews & Likes", href: "/dashboard/reviews", icon: MessageSquareHeart },
   { name: "Picture Management", href: "/dashboard/pictures", icon: ImageIcon },
   { name: "Showcase Management", href: "/dashboard/showcase", icon: Images },
+  { name: "Runway Showcase", href: "/dashboard/runway", icon: Shirt },
   { name: "Certificate Management", href: "/dashboard/certificates", icon: Award },
   { name: "About Cards", href: "/dashboard/about", icon: LayoutGrid },
   { name: "Profile Management", href: "/dashboard/profile", icon: IdCard },

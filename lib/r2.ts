@@ -50,6 +50,11 @@ export function getR2Client(): S3Client {
     client = new S3Client({
       region: "auto",
       endpoint: r2Endpoint(requiredEnv("R2_ACCOUNT_ID")),
+      // Newer SDK versions add a CRC32 of the (empty) body to presigned PUT URLs,
+      // which R2 then rejects when the browser sends the real file. Only compute
+      // checksums when an operation requires them.
+      requestChecksumCalculation: "WHEN_REQUIRED",
+      responseChecksumValidation: "WHEN_REQUIRED",
       credentials: {
         accessKeyId: requiredEnv("R2_ACCESS_KEY_ID"),
         secretAccessKey: requiredEnv("R2_SECRET_ACCESS_KEY"),

@@ -1,5 +1,6 @@
 import { login } from "./actions";
 import PasswordField from "@/components/dashboard/PasswordField";
+import LoginSubmitButton from "@/components/dashboard/LoginSubmitButton";
 
 export const metadata = {
   title: "Login | Admin",
@@ -63,12 +64,7 @@ export default async function LoginPage({
             <PasswordField />
           </div>
 
-          <button
-            type="submit"
-            className="mt-2 w-full rounded-lg bg-[#e7a08b] px-4 py-2.5 text-sm font-semibold text-bg transition-colors hover:bg-[#e7a08b]/85"
-          >
-            Sign In
-          </button>
+          <LoginSubmitButton />
         </form>
       </div>
     </main>

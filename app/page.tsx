@@ -4,11 +4,12 @@ import { PortfolioSections } from "@/components/portfolio-sections";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { getShowcaseItems, getShowcaseVideoCards } from "@/lib/showcase";
+import { getRunwayLooks } from "@/lib/runway";
 import { getCertificates } from "@/lib/certificates";
 import { getAdditionalWorkVideos, getPageVideos } from "@/lib/video";
 import { getClo3dGallery } from "@/lib/clo3d";
 import { getHomeReviews } from "@/lib/reviews";
-import { getProjectsByCategory } from "@/lib/projects";
+import { getCategories, getProjectsByCategory } from "@/lib/projects";
 import { getGalleryFolders, getGalleryImages } from "@/lib/gallery";
 import { getAllVideoProjectVideos } from "@/lib/video-projects";
 import type { HomeVideoSection } from "@/components/HomeVideoSections";
@@ -21,7 +22,7 @@ const COLLECTION_SLUGS = [
 ];
 
 export default async function Home() {
-  const [items, certificates, showcaseVideos, reviews, academicProjects, professionalProjects, additionalProjects, galleryFolders, galleryImages, pageVideos, clo3dGallery, additionalWorkVideos, videoProjectVideos] =
+  const [items, certificates, showcaseVideos, reviews, academicProjects, professionalProjects, additionalProjects, galleryFolders, galleryImages, pageVideos, clo3dGallery, additionalWorkVideos, videoProjectVideos, runwayLooks, categories] =
     await Promise.all([
       getShowcaseItems(),
       getCertificates(),
@@ -36,6 +37,8 @@ export default async function Home() {
       getClo3dGallery(),
       getAdditionalWorkVideos(),
       getAllVideoProjectVideos(),
+      getRunwayLooks(),
+      getCategories(),
     ]);
 
   const pageVideoSection = (label: string, slug: string): HomeVideoSection => {
@@ -123,6 +126,8 @@ export default async function Home() {
         <Lookbook />
         <PortfolioSections
         items={items}
+        runwayLooks={runwayLooks}
+        categories={categories}
         certificates={certificates}
         showcaseVideos={showcaseVideos}
         reviews={reviews}

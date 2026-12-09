@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import AuroraRingGallery from "@/components/AuroraRingGallery";
+import RunwayShowcase from "@/components/RunwayShowcase";
 import Certifications from "@/components/Certifications";
 import ContactSection from "@/components/Contact";
 import HomeVideoMerge, { type VideoCardItem } from "@/components/HomeVideoMerge";
@@ -12,14 +12,16 @@ import PixelWarpGallery from "@/components/PixelWarpGallery";
 import ProjectCard from "@/components/ProjectCard";
 import Testimonials from "@/components/Testimonials";
 import type { ShowcaseRingItem } from "@/data/showcase";
-import type { Project } from "@/lib/projects";
+import type { Category, Project } from "@/lib/projects";
 import type { GalleryFolder, GalleryImage } from "@/lib/gallery";
 import type { ShowcaseVideoCard } from "@/lib/showcase";
 import type { Certificate } from "@/lib/certificates";
+import type { RunwayLook } from "@/lib/runway";
 import type { SiteReview } from "@/lib/reviews";
 
 export function PortfolioSections({
-  items,
+  runwayLooks,
+  categories,
   certificates,
   showcaseVideos,
   reviews,
@@ -30,6 +32,8 @@ export function PortfolioSections({
   videoSections,
 }: {
   items: ShowcaseRingItem[];
+  runwayLooks: RunwayLook[];
+  categories: Category[];
   certificates: Certificate[];
   showcaseVideos: ShowcaseVideoCard[];
   reviews: SiteReview[];
@@ -45,7 +49,34 @@ export function PortfolioSections({
   return (
     <>
       <div id="films">
-        <AuroraRingGallery items={items} />
+        <RunwayShowcase looks={runwayLooks} />
+        {categories.length > 0 && (
+          <section
+            id="archive"
+            className="relative bg-[#0c0908] px-6 py-20 md:px-10 md:py-28"
+          >
+            <div className="mx-auto max-w-6xl">
+              <h2 className="mb-14 text-center text-4xl font-light tracking-tight text-[#f3ece4] md:text-6xl">
+                The <span className="text-[#e7a08b]">Portfolio Archive</span>
+              </h2>
+              <div className="flex flex-wrap justify-center gap-8">
+                {categories.map((category) => (
+                  <div
+                    key={category.id}
+                    className="w-full sm:w-[calc(50%-16px)] lg:w-[calc(33.333%-22px)]"
+                  >
+                    <ProjectCard
+                      title={category.title}
+                      cover={category.cover}
+                      href={`/portfolio/${category.slug}`}
+                      priority={false}
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
         {showcaseVideos.length > 0 && (
           <PixelWarpGallery
             items={showcaseVideos.map((card) => ({

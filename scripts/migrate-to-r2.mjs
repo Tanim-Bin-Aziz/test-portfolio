@@ -50,7 +50,7 @@ function env(name) {
 const supabaseUrl = env("NEXT_PUBLIC_SUPABASE_URL").replace(/\/+$/, "");
 const supabase = createClient(
   supabaseUrl,
-  env("NEXT_PUBLIC_SUPABASE_ANON_KEY"),
+  (process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || env("NEXT_PUBLIC_SUPABASE_ANON_KEY")),
 );
 
 const r2 = new S3Client({

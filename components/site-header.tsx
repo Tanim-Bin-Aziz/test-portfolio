@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowUpRight, LayoutDashboard, LogOut, Menu, X } from "lucide-react";
+import { ArrowUpRight, LayoutDashboard, LogOut, Menu, User, X } from "lucide-react";
 import { logout } from "@/app/login/actions";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 
@@ -102,7 +102,16 @@ export function SiteHeader() {
                 </button>
               </form>
             </>
-          ) : null}
+          ) : (
+            <a
+              href="/login"
+              aria-label="Log in"
+              title="Log in"
+              className="inline-flex size-10 items-center justify-center rounded-full border border-ivory/20 text-ivory transition-colors hover:border-coral hover:text-coral"
+            >
+              <User className="size-4" strokeWidth={1.5} />
+            </a>
+          )}
           <a
             href="mailto:hello@bithifarhana.com?subject=Project%20enquiry"
             className="group hidden h-10 items-center gap-2 rounded-full border border-ivory/20 px-5 text-[10px] uppercase tracking-[0.2em] text-ivory/80 transition-colors hover:border-coral hover:bg-coral hover:text-ink sm:inline-flex"
