@@ -55,13 +55,13 @@ export function SiteHeader() {
       <div className="relative mx-auto flex h-20 w-full max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:h-24 lg:px-12">
         <a
           href="/"
-          className="flex items-center gap-3"
-          aria-label="Bithi Farhana Islam — home"
+          className="flex flex-col items-start gap-1.5"
+          aria-label="Bithi Akter — home"
         >
-          <span className="text-[15px] font-medium tracking-[-0.01em] text-ivory">
-            Bithi Farhana
+          <span className="text-[22px] leading-none font-medium tracking-[-0.01em] text-ivory lg:text-[26px]">
+            Bithi Akter
           </span>
-          <span className="hidden text-[9px] uppercase tracking-[0.26em] text-ivory/35 lg:inline">
+          <span className="hidden text-[12px] leading-none uppercase tracking-[0.26em] text-ivory/50 lg:inline">
             Fashion Designer
           </span>
         </a>
@@ -145,7 +145,7 @@ export function SiteHeader() {
 
           <div className="relative flex h-20 items-center justify-between px-5 sm:px-8">
             <span className="text-[15px] font-medium text-ivory">
-              Bithi Farhana
+              Bithi Akter
             </span>
             <button
               type="button"

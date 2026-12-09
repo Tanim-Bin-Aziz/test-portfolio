@@ -11,25 +11,43 @@ export const VIDEO_MIGRATION = "lib/supabase/migrations/010_video_management.sql
    Home page hero video (Hero section background)
 --------------------------------------------------------- */
 export const HOME_VIDEO_SLUG = "home-page-video";
-export const DEFAULT_HERO_VIDEO = "/video/Background.webm";
+export const DEFAULT_HERO_VIDEO = "/media/hero.mp4";
 
-export async function getHomePageVideoUrl(): Promise<string> {
+export const DEFAULT_HERO_PORTRAIT = "/media/portrait.jpg";
+
+/* The hero row stores the background video in `video_url` and the
+   portrait photo (right-side card) in `cover`. */
+export async function getHomePageHero(): Promise<{
+  videoUrl: string;
+  portraitUrl: string;
+}> {
+  const fallback = {
+    videoUrl: DEFAULT_HERO_VIDEO,
+    portraitUrl: DEFAULT_HERO_PORTRAIT,
+  };
   const supabase = await createClient();
 
   const { data, error } = await supabase
     .from("page_videos")
-    .select("video_url")
+    .select("video_url, cover")
     .eq("slug", HOME_VIDEO_SLUG)
     .maybeSingle();
 
   if (error) {
     if (!isMissingTable(error.message)) {
-      console.error("getHomePageVideoUrl failed:", error.message);
+      console.error("getHomePageHero failed:", error.message);
     }
-    return DEFAULT_HERO_VIDEO;
+    return fallback;
   }
 
-  return data?.video_url || DEFAULT_HERO_VIDEO;
+  return {
+    videoUrl: data?.video_url || fallback.videoUrl,
+    portraitUrl: data?.cover || fallback.portraitUrl,
+  };
+}
+
+export async function getHomePageVideoUrl(): Promise<string> {
+  return (await getHomePageHero()).videoUrl;
 }
 
 export async function saveHomePageVideo(

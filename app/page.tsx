@@ -6,12 +6,16 @@ import { SiteHeader } from "@/components/site-header";
 import { getShowcaseItems, getShowcaseVideoCards } from "@/lib/showcase";
 import { getRunwayLooks } from "@/lib/runway";
 import { getCertificates } from "@/lib/certificates";
-import { getAdditionalWorkVideos, getPageVideos } from "@/lib/video";
+import {
+  getAdditionalWorkVideos,
+  getHomePageHero,
+  getPageVideos,
+} from "@/lib/video";
 import { getClo3dGallery } from "@/lib/clo3d";
 import { getHomeReviews } from "@/lib/reviews";
 import { getCategories, getProjectsByCategory } from "@/lib/projects";
 import { getGalleryFolders, getGalleryImages } from "@/lib/gallery";
-import { getAllVideoProjectVideos } from "@/lib/video-projects";
+import { getAllVideoProjectVideos, getVideoProjects } from "@/lib/video-projects";
 import type { HomeVideoSection } from "@/components/HomeVideoSections";
 import type { VideoCardItem } from "@/components/HomeVideoMerge";
 
@@ -22,7 +26,7 @@ const COLLECTION_SLUGS = [
 ];
 
 export default async function Home() {
-  const [items, certificates, showcaseVideos, reviews, academicProjects, professionalProjects, additionalProjects, galleryFolders, galleryImages, pageVideos, clo3dGallery, additionalWorkVideos, videoProjectVideos, runwayLooks, categories] =
+  const [items, certificates, showcaseVideos, reviews, academicProjects, professionalProjects, additionalProjects, galleryFolders, galleryImages, pageVideos, clo3dGallery, additionalWorkVideos, videoProjectVideos, runwayLooks, categories, hero, videoProjects] =
     await Promise.all([
       getShowcaseItems(),
       getCertificates(),
@@ -39,6 +43,8 @@ export default async function Home() {
       getAllVideoProjectVideos(),
       getRunwayLooks(),
       getCategories(),
+      getHomePageHero(),
+      getVideoProjects(),
     ]);
 
   const pageVideoSection = (label: string, slug: string): HomeVideoSection => {
@@ -122,7 +128,7 @@ export default async function Home() {
     <>
       <SiteHeader />
       <main className="flex-1">
-        <Hero />
+        <Hero videoSrc={hero.videoUrl} portraitSrc={hero.portraitUrl} />
         <Lookbook />
         <PortfolioSections
         items={items}
@@ -138,8 +144,8 @@ export default async function Home() {
         ]}
         galleryFolders={galleryFolders}
         galleryImages={galleryImages}
-        videoCards={videoCards}
         videoSections={remainingVideoSections}
+        videoProjects={videoProjects}
         />
       </main>
       <SiteFooter />

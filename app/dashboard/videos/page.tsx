@@ -25,7 +25,7 @@ import {
 import {
   getPageVideos,
   getAdditionalWorkVideos,
-  getHomePageVideoUrl,
+  getHomePageHero,
   pageVideoCard,
   VIDEO_MIGRATION,
   type PageVideo,
@@ -87,7 +87,7 @@ export default async function VideosManagementPage({
     showcaseVideos,
     pageVideos,
     additionalVideos,
-    homeVideoUrl,
+    homeHero,
     videoProjects,
   ] = await Promise.all([
     getClo3dVideos(),
@@ -95,7 +95,7 @@ export default async function VideosManagementPage({
     getShowcaseVideoCards(),
     getPageVideos(),
     getAdditionalWorkVideos(),
-    getHomePageVideoUrl(),
+    getHomePageHero(),
     getVideoProjects(),
   ]);
 
@@ -179,7 +179,10 @@ export default async function VideosManagementPage({
         )}
 
         {activeTab === "home-page-video" && (
-          <HomePageVideoTab videoUrl={homeVideoUrl} />
+          <HomePageVideoTab
+            videoUrl={homeHero.videoUrl}
+            portraitUrl={homeHero.portraitUrl}
+          />
         )}
 
         {activeTab === "showcase" && <ShowcaseTab cards={showcaseVideos} />}
@@ -351,14 +354,20 @@ function Clo3dTab({
 /* ---------------------------------------------------------
    Home page video tab (Hero section background video)
 --------------------------------------------------------- */
-function HomePageVideoTab({ videoUrl }: { videoUrl: string }) {
+function HomePageVideoTab({
+  videoUrl,
+  portraitUrl,
+}: {
+  videoUrl: string;
+  portraitUrl: string;
+}) {
   return (
     <form action={saveHomePageVideoAction} className="max-w-2xl">
       <input type="hidden" name="currentVideoUrl" value={videoUrl} />
 
       <p className="text-sm text-cream/45">
-        Background video for the homepage hero section. Upload a new file to
-        replace the current one.
+        Background video and portrait image for the homepage hero section.
+        Upload a new file to replace the current one.
       </p>
 
       <div className="mt-6 space-y-6 rounded-xl border border-cream/10 bg-card p-5">
@@ -389,16 +398,29 @@ function HomePageVideoTab({ videoUrl }: { videoUrl: string }) {
           />
         </div>
 
+        <div className="flex items-center gap-4 border-t border-cream/10 pt-6">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={portraitUrl}
+            alt="Current hero portrait"
+            className="h-24 w-20 shrink-0 rounded-lg border border-cream/10 object-cover"
+          />
+          <span className="text-xs text-cream/40">
+            Current hero portrait (the photo card on the right side of the
+            hero section).
+          </span>
+        </div>
+
         <div>
           <span className={labelClass}>
-            Card image (leave empty to keep current)
+            New portrait image (leave empty to keep current)
           </span>
           <DirectFileInput
             urlName="coverUrl"
             accept="image/*"
             kind="cover"
             folder="page-videos"
-            label="Choose card image"
+            label="Choose portrait image"
             icon={<Images size={16} />}
           />
         </div>

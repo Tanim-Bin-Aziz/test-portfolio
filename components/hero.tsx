@@ -1,30 +1,31 @@
 import Image from "next/image";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 
-export function Hero() {
+export function Hero({
+  videoSrc,
+  portraitSrc,
+}: {
+  videoSrc: string;
+  portraitSrc: string;
+}) {
   return (
     <section
       id="top"
       className="relative isolate min-h-svh overflow-hidden bg-ink text-ivory"
     >
       <div className="absolute inset-0">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url('/media/hero-poster.jpg')" }}
-        />
         <video
+          key={videoSrc}
+          src={videoSrc}
           className="absolute inset-0 size-full object-cover object-[58%_center] opacity-80 [filter:saturate(0.8)_contrast(1.05)] motion-reduce:hidden"
           autoPlay
           muted
           loop
           playsInline
           preload="metadata"
-          poster="/media/hero-poster.jpg"
           aria-hidden
           tabIndex={-1}
-        >
-          <source src="/media/hero.mp4" type="video/mp4" />
-        </video>
+        />
 
         <div className="absolute inset-0 bg-ink/45" />
         <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/75 to-ink/10" />
@@ -78,7 +79,7 @@ export function Hero() {
           <div className="grid w-full grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-6">
             <div className="fade-in relative lg:col-span-8 lg:pr-8">
               <h1 className="text-[clamp(1.75rem,8.5vw,2.6rem)] leading-[0.92] font-light tracking-[-0.05em] whitespace-nowrap text-ivory sm:text-[clamp(2.2rem,5.7vw,5rem)]">
-                Bithi <span className="italic">Farhana</span> Islam
+                Bithi <span className="italic">Akter</span>
               </h1>
 
               <p className="mt-5 flex items-center gap-3 text-[9px] font-medium tracking-[0.32em] text-ivory/55 uppercase sm:mt-6 sm:text-[10px]">
@@ -97,21 +98,6 @@ export function Hero() {
                 restraint and a quiet sense of drama.
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <a
-                  href="#work"
-                  className="group inline-flex h-11 items-center gap-3 rounded-full bg-ivory px-5 text-[10px] font-medium tracking-[0.18em] text-ink uppercase transition-colors hover:bg-coral"
-                >
-                  Selected work
-                  <ArrowUpRight className="size-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </a>
-                <a
-                  href="mailto:hello@bithifarhana.com?subject=Consultation%20request"
-                  className="inline-flex h-11 items-center rounded-full border border-ivory/20 px-5 text-[10px] tracking-[0.18em] text-ivory/75 uppercase transition-colors hover:border-ivory/50 hover:text-ivory"
-                >
-                  Book a consultation
-                </a>
-              </div>
             </div>
 
             <div
@@ -121,7 +107,6 @@ export function Hero() {
               <div className="mx-auto w-full max-w-[300px] sm:max-w-[360px] lg:mr-0 lg:ml-auto lg:max-w-[400px]">
                 <div className="mb-3 flex items-center justify-between text-[9px] tracking-[0.28em] text-ivory/55 uppercase">
                   <span>Portrait</span>
-                  <span>01 / 04</span>
                 </div>
 
                 <figure className="group relative">
@@ -131,8 +116,8 @@ export function Hero() {
                   />
                   <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-ivory/20 bg-ink-soft">
                     <Image
-                      src="/media/portrait.jpg"
-                      alt="Portrait of fashion designer Bithi Farhana Islam"
+                      src={portraitSrc}
+                      alt="Portrait of Bithi Akter"
                       fill
                       priority
                       sizes="(min-width: 1024px) 32vw, (min-width: 640px) 60vw, 80vw"
@@ -144,10 +129,10 @@ export function Hero() {
                     <figcaption className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-4">
                       <div>
                         <p className="text-[9px] tracking-[0.26em] text-ivory/65 uppercase">
-                          Bithi Farhana Islam
+                          Bithi Akter
                         </p>
                         <p className="mt-1 text-sm text-ivory">
-                          Designer · Dhaka
+                          Fashion Designer · Dhaka
                         </p>
                       </div>
                       <span className="text-[9px] tracking-[0.24em] text-ivory/60">
@@ -157,15 +142,6 @@ export function Hero() {
                   </div>
                 </figure>
 
-                <div className="mt-5 flex items-center gap-2.5">
-                  <span className="relative flex size-1.5">
-                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-coral opacity-70" />
-                    <span className="relative inline-flex size-1.5 rounded-full bg-coral" />
-                  </span>
-                  <p className="text-[9px] tracking-[0.24em] text-ivory/55 uppercase">
-                    Open for 2026 commissions
-                  </p>
-                </div>
               </div>
             </div>
           </div>
