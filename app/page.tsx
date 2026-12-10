@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { getShowcaseItems, getShowcaseVideoCards } from "@/lib/showcase";
 import { getRunwayLooks } from "@/lib/runway";
+import { getLookbookLooks } from "@/lib/lookbook";
 import { getCertificates } from "@/lib/certificates";
 import {
   getAdditionalWorkVideos,
@@ -26,7 +27,7 @@ const COLLECTION_SLUGS = [
 ];
 
 export default async function Home() {
-  const [items, certificates, showcaseVideos, reviews, academicProjects, professionalProjects, additionalProjects, galleryFolders, galleryImages, pageVideos, clo3dGallery, additionalWorkVideos, videoProjectVideos, runwayLooks, categories, hero, videoProjects] =
+  const [items, certificates, showcaseVideos, reviews, academicProjects, professionalProjects, additionalProjects, galleryFolders, galleryImages, pageVideos, clo3dGallery, additionalWorkVideos, videoProjectVideos, runwayLooks, categories, hero, videoProjects, lookbookLooks] =
     await Promise.all([
       getShowcaseItems(),
       getCertificates(),
@@ -45,6 +46,7 @@ export default async function Home() {
       getCategories(),
       getHomePageHero(),
       getVideoProjects(),
+      getLookbookLooks(),
     ]);
 
   const pageVideoSection = (label: string, slug: string): HomeVideoSection => {
@@ -129,7 +131,7 @@ export default async function Home() {
       <SiteHeader />
       <main className="flex-1">
         <Hero videoSrc={hero.videoUrl} portraitSrc={hero.portraitUrl} />
-        <Lookbook />
+        <Lookbook looks={lookbookLooks} />
         <PortfolioSections
         items={items}
         runwayLooks={runwayLooks}

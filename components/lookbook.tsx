@@ -4,28 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 
-const LOOKS = [
-  {
-    src: "/lookbook/01.png",
-    alt: "Look 01 — model in a patterned black dress against the studio rails",
-  },
-  {
-    src: "/lookbook/02.png",
-    alt: "Look 02 — hand-on-hip pose in the patterned black dress",
-  },
-  {
-    src: "/lookbook/03.png",
-    alt: "Look 03 — full-length patterned black dress, centre stage",
-  },
-  {
-    src: "/lookbook/04.png",
-    alt: "Look 04 — studio portrait in the patterned black dress",
-  },
-  {
-    src: "/lookbook/05.png",
-    alt: "Look 05 — patterned black dress with a stepped pose",
-  },
-];
+/* The five cards come from the dashboard (Lookbook page); slots without an
+   upload fall back to the bundled /lookbook/0N.png images. */
+export type LookbookCard = { src: string; alt: string };
 
 const POSITIONS = [
   "z-10 delay-200 [--x:-125px] [--y:-28px] [--r:-4deg] [--s:0.78] sm:[--x:-185px] sm:[--y:-38px] sm:[--r:-4deg] sm:[--s:0.82] lg:[--x:-340px] lg:[--y:-48px] lg:[--r:-4deg] lg:[--s:0.85] xl:[--x:-440px] xl:[--y:-55px] xl:[--r:-4deg] xl:[--s:0.86]",
@@ -35,7 +16,7 @@ const POSITIONS = [
   "z-10 delay-200 [--x:125px] [--y:-28px] [--r:4deg] [--s:0.78] sm:[--x:185px] sm:[--y:-38px] sm:[--r:4deg] sm:[--s:0.82] lg:[--x:340px] lg:[--y:-48px] lg:[--r:4deg] lg:[--s:0.85] xl:[--x:440px] xl:[--y:-55px] xl:[--r:4deg] xl:[--s:0.86]",
 ];
 
-export function Lookbook() {
+export function Lookbook({ looks }: { looks: LookbookCard[] }) {
   const fanRef = useRef<HTMLDivElement>(null);
   const [stage, setStage] = useState(1);
 
@@ -114,7 +95,7 @@ export function Lookbook() {
             className="absolute top-[78%] left-1/2 h-10 w-[72%] -translate-x-1/2 rounded-[50%] bg-black/50 blur-3xl"
           />
 
-          {LOOKS.map((look, index) => {
+          {looks.slice(0, 5).map((look, index) => {
             const isCenter = index === 2;
             const visible =
               isCenter ||
@@ -123,7 +104,7 @@ export function Lookbook() {
 
             return (
               <div
-                key={look.src}
+                key={index}
                 data-visible={visible ? "true" : "false"}
                 className={`fan-card group absolute top-1/2 left-1/2 ${
                   isCenter

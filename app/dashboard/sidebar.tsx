@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import {
   Award,
   FolderKanban,
+  GalleryHorizontal,
   IdCard,
   Images,
   Image as ImageIcon,
@@ -19,6 +20,7 @@ const navItems = [
   { name: "Reviews & Likes", href: "/dashboard/reviews", icon: MessageSquareHeart },
   { name: "Picture Management", href: "/dashboard/pictures", icon: ImageIcon },
   { name: "Showcase Management", href: "/dashboard/showcase", icon: Images },
+  { name: "Lookbook", href: "/dashboard/lookbook", icon: GalleryHorizontal },
   { name: "Runway Showcase", href: "/dashboard/runway", icon: Shirt },
   { name: "Certificate Management", href: "/dashboard/certificates", icon: Award },
   { name: "About Cards", href: "/dashboard/about", icon: LayoutGrid },
