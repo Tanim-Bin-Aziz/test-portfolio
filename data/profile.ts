@@ -230,7 +230,7 @@ export const DEFAULT_SECTION_ORDER = PROFILE_SECTIONS.map((s) => s.key);
 --------------------------------------------------------- */
 export const DEFAULT_PROFILE: ProfileData = {
   avatar: "/media/portrait.jpg",
-  name: "Bithi Farhana Islam",
+  name: "Bithi Akter",
   title: "Fashion Designer",
   status: "Open for commissions",
   about: [

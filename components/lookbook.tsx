@@ -78,7 +78,7 @@ export function Lookbook({ looks }: { looks: LookbookCard[] }) {
               The Collection / 2026
             </p>
             <p className="mt-5 text-sm leading-relaxed text-ivory/55 sm:text-[15px]">
-              At Bithi Farhana, we craft dresses that move with grace and speak
+              At Bithi Akter, we craft dresses that move with grace and speak
               with style. From sculptural eveningwear to modern silhouettes —
               designed to make every wearer feel effortlessly beautiful.
             </p>

@@ -57,11 +57,11 @@ export function SiteFooter() {
             <a
               href="/"
               className="group inline-flex items-center gap-2.5"
-              aria-label="Bithi Farhana Islam — home"
+              aria-label="Bithi Akter — home"
             >
               <span className="size-1.5 rounded-full bg-coral transition-transform duration-300 group-hover:scale-150" />
               <span className="text-[15px] font-medium tracking-[-0.01em] text-ivory">
-                Bithi Farhana
+                Bithi Akter
               </span>
             </a>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-ivory/50">
@@ -125,7 +125,7 @@ export function SiteFooter() {
       <div className="relative border-t border-ivory/10">
         <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-3 px-5 py-6 text-[9px] tracking-[0.22em] text-ivory/35 uppercase sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
           <p>
-            © 2026 Bithi Farhana Islam. All rights reserved.{" "}
+            © 2026 Bithi Akter. All rights reserved.{" "}
             <a href="/login" className="ml-3 hover:text-coral">
               Studio login
             </a>

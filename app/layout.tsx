@@ -10,11 +10,11 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Bithi Farhana Islam — Fashion Designer",
+  title: "Bithi Akter — Fashion Designer",
   description:
-    "Portfolio of Bithi Farhana Islam, a Dhaka-based fashion designer working across couture, ready-to-wear, and editorial.",
+    "Portfolio of Bithi Akter, a Dhaka-based fashion designer working across couture, ready-to-wear, and editorial.",
   openGraph: {
-    title: "Bithi Farhana Islam — Fashion Designer",
+    title: "Bithi Akter — Fashion Designer",
     description:
       "Sculptural silhouettes, hand-finished textiles, and a quiet sense of drama.",
     type: "website",

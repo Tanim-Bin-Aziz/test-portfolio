@@ -175,9 +175,9 @@ export default function ContactSection() {
             </div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-light tracking-wide text-white">
-              Bithi Farhana <br />
+              Bithi <br />
               <span className="italic font-normal text-[#e7a08b]/90">
-                Islam
+                Akter
               </span>
             </h1>
 
