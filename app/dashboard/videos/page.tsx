@@ -1,11 +1,11 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import Image from "next/image";
 import {
   ArrowUpRight,
   Clapperboard,
   Film,
   Folder,
-  Home,
   Images,
   Pencil,
   Plus,
@@ -25,7 +25,6 @@ import {
 import {
   getPageVideos,
   getAdditionalWorkVideos,
-  getHomePageHero,
   pageVideoCard,
   VIDEO_MIGRATION,
   type PageVideo,
@@ -38,7 +37,6 @@ import {
   addShowcaseVideoCard,
   updateShowcaseVideoCardAction,
   removeShowcaseVideoCard,
-  saveHomePageVideoAction,
   savePageVideo,
   addAdditionalWorkVideo,
   updateAdditionalWorkVideoAction,
@@ -53,7 +51,6 @@ import VideoEditToggle from "@/components/dashboard/VideoEditToggle";
 
 const TABS = [
   { id: "clo3d", label: "CLO 3D", icon: Clapperboard },
-  { id: "home-page-video", label: "Home Page Video", icon: Home },
   { id: "showcase", label: "Showcase Video", icon: Images },
   { id: "final-collection", label: "Final Collections", icon: Film },
   { id: "drapping", label: "Drapping", icon: Film },
@@ -77,6 +74,9 @@ export default async function VideosManagementPage({
 }) {
   const { tab, saved, error } = await searchParams;
 
+  // The hero video moved to its own section; keep old bookmarks working.
+  if (tab === "home-page-video") redirect("/dashboard/home");
+
   const activeTab: TabId = TABS.some((t) => t.id === tab)
     ? (tab as TabId)
     : "clo3d";
@@ -87,7 +87,6 @@ export default async function VideosManagementPage({
     showcaseVideos,
     pageVideos,
     additionalVideos,
-    homeHero,
     videoProjects,
   ] = await Promise.all([
     getClo3dVideos(),
@@ -95,13 +94,11 @@ export default async function VideosManagementPage({
     getShowcaseVideoCards(),
     getPageVideos(),
     getAdditionalWorkVideos(),
-    getHomePageHero(),
     getVideoProjects(),
   ]);
 
   const counts: Record<TabId, number> = {
     clo3d: clo3dVideos.length,
-    "home-page-video": 1,
     showcase: showcaseVideos.length,
     "final-collection": 1,
     drapping: 1,
@@ -176,13 +173,6 @@ export default async function VideosManagementPage({
       <div className="mt-8">
         {activeTab === "clo3d" && (
           <Clo3dTab videos={clo3dVideos} folders={folders} />
-        )}
-
-        {activeTab === "home-page-video" && (
-          <HomePageVideoTab
-            videoUrl={homeHero.videoUrl}
-            portraitUrl={homeHero.portraitUrl}
-          />
         )}
 
         {activeTab === "showcase" && <ShowcaseTab cards={showcaseVideos} />}
@@ -348,94 +338,6 @@ function Clo3dTab({
         </div>
       )}
     </div>
-  );
-}
-
-/* ---------------------------------------------------------
-   Home page video tab (Hero section background video)
---------------------------------------------------------- */
-function HomePageVideoTab({
-  videoUrl,
-  portraitUrl,
-}: {
-  videoUrl: string;
-  portraitUrl: string;
-}) {
-  return (
-    <form action={saveHomePageVideoAction} className="max-w-2xl">
-      <input type="hidden" name="currentVideoUrl" value={videoUrl} />
-
-      <p className="text-sm text-cream/45">
-        Background video and portrait image for the homepage hero section.
-        Upload a new file to replace the current one.
-      </p>
-
-      <div className="mt-6 space-y-6 rounded-xl border border-cream/10 bg-card p-5">
-        <div className="flex items-center gap-4">
-          <video
-            src={videoUrl}
-            preload="metadata"
-            muted
-            className="h-20 w-32 shrink-0 rounded-lg border border-cream/10 object-cover"
-          />
-          <span className="text-xs text-cream/40">
-            Current homepage video. Upload a file to replace it.
-          </span>
-        </div>
-
-        <div>
-          <span className={labelClass}>
-            New video (leave empty to keep current)
-          </span>
-          <DirectFileInput
-            urlName="videoUrl"
-            accept="video/*"
-            kind="video"
-            folder="page-videos"
-            label="Choose video file"
-            icon={<Film size={16} />}
-            placeholder="https://.../video.mp4"
-          />
-        </div>
-
-        <div className="flex items-center gap-4 border-t border-cream/10 pt-6">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={portraitUrl}
-            alt="Current hero portrait"
-            className="h-24 w-20 shrink-0 rounded-lg border border-cream/10 object-cover"
-          />
-          <span className="text-xs text-cream/40">
-            Current hero portrait (the photo card on the right side of the
-            hero section).
-          </span>
-        </div>
-
-        <div>
-          <span className={labelClass}>
-            New portrait image (leave empty to keep current)
-          </span>
-          <DirectFileInput
-            urlName="coverUrl"
-            accept="image/*"
-            kind="cover"
-            folder="page-videos"
-            label="Choose portrait image"
-            icon={<Images size={16} />}
-          />
-        </div>
-
-        <UploadProgress label="Uploading video…" />
-
-        <div className="border-t border-cream/10 pt-5">
-          <UploadSubmit
-            idleLabel="Save Changes"
-            pendingLabel="Uploading…"
-            className="inline-flex items-center gap-2 rounded-full bg-[#e7a08b] px-6 py-2.5 text-sm font-semibold text-bg transition-colors hover:bg-[#9cc163]"
-          />
-        </div>
-      </div>
-    </form>
   );
 }
 

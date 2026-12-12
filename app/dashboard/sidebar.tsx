@@ -7,6 +7,7 @@ import {
   FolderKanban,
   GalleryHorizontal,
   IdCard,
+  Home,
   Images,
   Image as ImageIcon,
   LayoutGrid,
@@ -16,6 +17,7 @@ import {
 } from "lucide-react";
 
 const navItems = [
+  { name: "Home Page", href: "/dashboard/home", icon: Home },
   { name: "Project Management", href: "/dashboard/projects", icon: FolderKanban },
   { name: "Reviews & Likes", href: "/dashboard/reviews", icon: MessageSquareHeart },
   { name: "Picture Management", href: "/dashboard/pictures", icon: ImageIcon },

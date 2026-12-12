@@ -1,13 +1,20 @@
 import Image from "next/image";
 import { ArrowDown } from "lucide-react";
+import type { HeroContent } from "@/lib/hero";
 
 export function Hero({
   videoSrc,
   portraitSrc,
+  content,
 }: {
   videoSrc: string;
   portraitSrc: string;
+  content: HeroContent;
 }) {
+  const fullName = `${content.firstName} ${content.lastName}`.trim();
+  const location = content.location || content.locationShort;
+  const locationShort = content.locationShort || content.location;
+
   return (
     <section
       id="top"
@@ -78,24 +85,29 @@ export function Hero({
         <div className="flex flex-1 items-center py-10 lg:py-6">
           <div className="grid w-full grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-6">
             <div className="fade-in relative lg:col-span-8 lg:pr-8">
-              <h1 className="text-[clamp(1.75rem,8.5vw,2.6rem)] leading-[0.92] font-light tracking-[-0.05em] whitespace-nowrap text-ivory sm:text-[clamp(2.2rem,5.7vw,5rem)]">
-                Bithi <span className="italic">Akter</span>
+              <h1 className="text-[clamp(1.75rem,8.5vw,2.6rem)] leading-[0.92] font-light tracking-[-0.05em] text-balance break-words text-ivory sm:text-[clamp(2.2rem,5.7vw,5rem)]">
+                {content.firstName}{" "}
+                <span className="italic">{content.lastName}</span>
               </h1>
 
               <p className="mt-5 flex items-center gap-3 text-[9px] font-medium tracking-[0.32em] text-ivory/55 uppercase sm:mt-6 sm:text-[10px]">
                 <span className="h-px w-8 shrink-0 bg-coral/70" />
-                <span className="whitespace-nowrap">Fashion Designer</span>
-                <span aria-hidden className="text-ivory/25">/</span>
-                <span className="whitespace-nowrap sm:hidden">Dhaka</span>
+                {content.role && (
+                  <span className="whitespace-nowrap">{content.role}</span>
+                )}
+                {content.role && location && (
+                  <span aria-hidden className="text-ivory/25">/</span>
+                )}
+                <span className="whitespace-nowrap sm:hidden">
+                  {locationShort}
+                </span>
                 <span className="hidden whitespace-nowrap sm:inline">
-                  Dhaka, Bangladesh
+                  {location}
                 </span>
               </p>
 
               <p className="mt-6 max-w-md text-pretty text-[13px] leading-relaxed text-ivory/70 sm:text-[15px] sm:mt-7">
-                A Dhaka-based designer shaping sculptural silhouettes and
-                hand-finished textiles — collections that move between quiet
-                restraint and a quiet sense of drama.
+                {content.description}
               </p>
 
             </div>
@@ -106,7 +118,7 @@ export function Hero({
             >
               <div className="mx-auto w-full max-w-[300px] sm:max-w-[360px] lg:mr-0 lg:ml-auto lg:max-w-[400px]">
                 <div className="mb-3 flex items-center justify-between text-[9px] tracking-[0.28em] text-ivory/55 uppercase">
-                  <span>Portrait</span>
+                  <span>{content.portraitLabel}</span>
                 </div>
 
                 <figure className="group relative">
@@ -117,7 +129,7 @@ export function Hero({
                   <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-ivory/20 bg-ink-soft">
                     <Image
                       src={portraitSrc}
-                      alt="Portrait of Bithi Akter"
+                      alt={`Portrait of ${fullName}`}
                       fill
                       priority
                       sizes="(min-width: 1024px) 32vw, (min-width: 640px) 60vw, 80vw"
@@ -129,14 +141,14 @@ export function Hero({
                     <figcaption className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-4">
                       <div>
                         <p className="text-[9px] tracking-[0.26em] text-ivory/65 uppercase">
-                          Bithi Akter
+                          {content.cardName}
                         </p>
                         <p className="mt-1 text-sm text-ivory">
-                          Fashion Designer · Dhaka
+                          {content.cardCaption}
                         </p>
                       </div>
                       <span className="text-[9px] tracking-[0.24em] text-ivory/60">
-                        2026
+                        {content.cardYear}
                       </span>
                     </figcaption>
                   </div>
@@ -149,20 +161,22 @@ export function Hero({
 
         <div className="mt-10 flex flex-wrap items-end justify-between gap-x-6 gap-y-4 border-t border-ivory/10 pt-5 text-[9px] tracking-[0.26em] text-ivory/40 uppercase lg:mt-12">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <span>Est. 2018</span>
-            <span className="hidden h-3 w-px bg-ivory/15 sm:block" />
-            <span>Couture · Ready-to-wear</span>
+            {content.established && <span>{content.established}</span>}
+            {content.established && content.categories && (
+              <span className="hidden h-3 w-px bg-ivory/15 sm:block" />
+            )}
+            {content.categories && <span>{content.categories}</span>}
           </div>
 
           <span className="hidden text-ivory/30 lg:inline">
-            23.8103° N · 90.4125° E
+            {content.coordinates}
           </span>
 
           <a
             href="#contact"
             className="group flex items-center gap-3 text-ivory/55 transition-colors hover:text-ivory"
           >
-            Scroll to explore
+            {content.scrollLabel}
             <span className="relative flex h-7 w-3 items-center justify-center overflow-hidden">
               <span className="scroll-cue h-4 w-px bg-gradient-to-b from-transparent via-coral to-transparent" />
             </span>
@@ -173,7 +187,7 @@ export function Hero({
 
       <div className="pointer-events-none absolute top-1/2 right-8 hidden -translate-y-1/2 xl:block">
         <p className="text-[9px] tracking-[0.42em] text-ivory/30 uppercase [writing-mode:vertical-rl]">
-          Portfolio · MMXXVI
+          {content.sideText}
         </p>
       </div>
     </section>

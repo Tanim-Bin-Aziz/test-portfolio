@@ -81,9 +81,17 @@ const CSS = `
 .rv-fav[aria-pressed=true] svg{fill:var(--coral);stroke:var(--coral)}
 .rv-fav:hover,.rv-shop:hover{color:var(--coral)}
 .rv-add:hover:before,.rv-add:hover:after{background:var(--coral)}
-.rv-shot{flex:1;min-height:0;display:block}
+.rv-shot{flex:1;min-height:0;display:block;position:relative}
+.rv button.rv-zoom{position:absolute;inset:0;width:100%;height:100%;cursor:zoom-in}
+.rv dialog.rv-view{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:56px 16px 16px;background:rgba(20,14,11,.94);color:#fff;cursor:zoom-out}
+.rv dialog.rv-view::backdrop{background:transparent}
+.rv-view img,.rv-view svg{display:block;width:100%;height:100%;object-fit:contain}
+.rv button.rv-close{position:absolute;right:16px;top:10px;width:40px;height:40px;font-size:30px;line-height:40px;color:#fff}
+.rv .rv-view button:focus-visible{outline-color:#fff}
+html:has(.rv-view[open]){overflow:hidden}
 .rv-shot svg{display:block;width:100%;height:100%}
-.rv-m img{display:block;position:relative;width:100%;height:100%;object-fit:contain;object-position:50% 100%;pointer-events:none;-webkit-user-drag:none}
+.rv-m img{display:block;position:relative;width:100%;height:100%;object-fit:contain;object-position:50% 50%;pointer-events:none;-webkit-user-drag:none}
+.rv-m:has(img):before{display:none}
 .rv-shot img{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-drag:none}
 .rv-meta{display:grid;grid-template-columns:1fr auto;align-items:end;margin-top:calc(8*var(--u))}
 .rv-meta h3{font-weight:400;font-size:calc(9.5*var(--u));letter-spacing:.14em;text-transform:uppercase}
@@ -224,6 +232,9 @@ export default function RunwayShowcase({ looks = [] }: { looks?: RunwayLook[] })
   const cardsRef = useRef<(HTMLElement | null)[]>([]);
   const [ready, setReady] = useState(false);
   const [saved, setSaved] = useState<Record<number, boolean>>({});
+  const viewRef = useRef<HTMLDialogElement>(null);
+  const [viewing, setViewing] = useState<number | null>(null);
+  const viewed = viewing === null ? undefined : pieces[viewing];
 
   useEffect(() => {
     let cancelled = false;
@@ -520,7 +531,18 @@ export default function RunwayShowcase({ looks = [] }: { looks?: RunwayLook[] })
                 <path d={HEART} />
               </svg>
             </button>
-            <span className="rv-shot">{node}</span>
+            <span className="rv-shot">
+              {node}
+              <button
+                type="button"
+                className="rv-zoom"
+                aria-label={`View ${name} full screen`}
+                onClick={() => {
+                  setViewing(i);
+                  viewRef.current?.showModal();
+                }}
+              />
+            </span>
             <div className="rv-meta">
               <h3>{name}</h3>
               <span className="inter">{price}</span>
@@ -533,6 +555,20 @@ export default function RunwayShowcase({ looks = [] }: { looks?: RunwayLook[] })
           </article>
         ))}
       </aside>
+
+      {/* Native dialog: Esc closes it and focus returns to the photo. */}
+      <dialog
+        ref={viewRef}
+        className="rv-view"
+        aria-label={viewed?.name || "Photo"}
+        onClick={() => viewRef.current?.close()}
+        onClose={() => setViewing(null)}
+      >
+        <button type="button" className="rv-close" aria-label="Close full screen view">
+          ×
+        </button>
+        {viewed?.node}
+      </dialog>
 
       <div className={`rv-wait${ready ? " gone" : ""}`} aria-hidden="true" />
     </section>
