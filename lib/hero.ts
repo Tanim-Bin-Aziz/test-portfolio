@@ -58,8 +58,6 @@ export const DEFAULT_HERO_CONTENT = Object.fromEntries(
   ),
 ) as HeroContent;
 
-const ROW_ID = "home";
-
 function isMissingTable(message: string) {
   return (
     message.includes("does not exist") ||
@@ -68,46 +66,56 @@ function isMissingTable(message: string) {
   );
 }
 
-/** A field saved as empty stays empty; a field never saved uses the default. */
-export async function getHeroContent(): Promise<HeroContent> {
+/* One hero_content row per page section ("home" = hero, "lookbook"). A field
+   saved as empty stays empty; a field never saved uses the default. */
+export async function getSectionContent<T extends object>(
+  id: string,
+  defaults: T,
+): Promise<T> {
   const supabase = await createClient();
 
   const { data, error } = await supabase
     .from("hero_content")
     .select("content")
-    .eq("id", ROW_ID)
+    .eq("id", id)
     .maybeSingle();
 
   if (error) {
     if (!isMissingTable(error.message)) {
-      console.error("getHeroContent failed:", error.message);
+      console.error(`getSectionContent(${id}) failed:`, error.message);
     }
-    return DEFAULT_HERO_CONTENT;
+    return defaults;
   }
 
-  const stored = (data?.content ?? {}) as Partial<HeroContent>;
-  return { ...DEFAULT_HERO_CONTENT, ...stored };
+  return { ...defaults, ...((data?.content ?? {}) as Partial<T>) };
 }
 
-export async function saveHeroContent(
-  content: HeroContent,
+export async function saveSectionContent(
+  id: string,
+  content: object,
 ): Promise<{ ok: boolean; error: string | null }> {
   const supabase = await createClient();
 
   const { error } = await supabase.from("hero_content").upsert(
-    { id: ROW_ID, content, updated_at: new Date().toISOString() },
+    { id, content, updated_at: new Date().toISOString() },
     { onConflict: "id" },
   );
 
   if (error) {
-    console.error("saveHeroContent failed:", error.message);
+    console.error(`saveSectionContent(${id}) failed:`, error.message);
     return {
       ok: false,
       error: isMissingTable(error.message)
-        ? `Hero table not found. Run the SQL in ${HERO_MIGRATION} in your Supabase project first.`
+        ? `Content table not found. Run the SQL in ${HERO_MIGRATION} in your Supabase project first.`
         : error.message,
     };
   }
 
   return { ok: true, error: null };
 }
+
+export const getHeroContent = () =>
+  getSectionContent("home", DEFAULT_HERO_CONTENT);
+
+export const saveHeroContent = (content: HeroContent) =>
+  saveSectionContent("home", content);

@@ -5,7 +5,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { getShowcaseItems, getShowcaseVideoCards } from "@/lib/showcase";
 import { getRunwayLooks } from "@/lib/runway";
-import { getLookbookLooks } from "@/lib/lookbook";
+import { getLookbookLooks, getLookbookText } from "@/lib/lookbook";
 import { getHeroContent } from "@/lib/hero";
 import { getCertificates } from "@/lib/certificates";
 import {
@@ -28,7 +28,7 @@ const COLLECTION_SLUGS = [
 ];
 
 export default async function Home() {
-  const [items, certificates, showcaseVideos, reviews, academicProjects, professionalProjects, additionalProjects, galleryFolders, galleryImages, pageVideos, clo3dGallery, additionalWorkVideos, videoProjectVideos, runwayLooks, categories, hero, videoProjects, lookbookLooks, heroContent] =
+  const [items, certificates, showcaseVideos, reviews, academicProjects, professionalProjects, additionalProjects, galleryFolders, galleryImages, pageVideos, clo3dGallery, additionalWorkVideos, videoProjectVideos, runwayLooks, categories, hero, videoProjects, lookbookLooks, heroContent, lookbookText] =
     await Promise.all([
       getShowcaseItems(),
       getCertificates(),
@@ -49,6 +49,7 @@ export default async function Home() {
       getVideoProjects(),
       getLookbookLooks(),
       getHeroContent(),
+      getLookbookText(),
     ]);
 
   const pageVideoSection = (label: string, slug: string): HomeVideoSection => {
@@ -137,7 +138,7 @@ export default async function Home() {
           portraitSrc={hero.portraitUrl}
           content={heroContent}
         />
-        <Lookbook looks={lookbookLooks} />
+        <Lookbook looks={lookbookLooks} text={lookbookText} />
         <PortfolioSections
         items={items}
         runwayLooks={runwayLooks}

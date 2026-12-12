@@ -1,9 +1,41 @@
 import { createClient } from "./supabase/server";
+import { getSectionContent, saveSectionContent } from "./hero";
 
 export const LOOKBOOK_MIGRATION =
   "lib/supabase/migrations/020_lookbook_looks.sql";
 
 export const LOOKBOOK_SLOTS = 5;
+
+/* Editable texts of the homepage lookbook section. */
+export const LOOKBOOK_TEXT_FIELDS = [
+  { key: "heading", label: "Title (first line)", value: "Designed to make" },
+  { key: "headingAccent", label: "Title (coloured line)", value: "an entrance." },
+  { key: "eyebrow", label: "Small label", value: "The Collection / 2026" },
+  {
+    key: "description",
+    label: "Text",
+    value:
+      "At Bithi Akter, we craft dresses that move with grace and speak with style. From sculptural eveningwear to modern silhouettes — designed to make every wearer feel effortlessly beautiful.",
+    multiline: true,
+  },
+  { key: "footnote", label: "Bottom left line", value: "Five looks · One point of view" },
+  { key: "enquireLabel", label: "Bottom right link text", value: "Enquire about a look" },
+] as const;
+
+export type LookbookText = Record<
+  (typeof LOOKBOOK_TEXT_FIELDS)[number]["key"],
+  string
+>;
+
+const DEFAULT_LOOKBOOK_TEXT = Object.fromEntries(
+  LOOKBOOK_TEXT_FIELDS.map((field) => [field.key, field.value]),
+) as LookbookText;
+
+export const getLookbookText = () =>
+  getSectionContent("lookbook", DEFAULT_LOOKBOOK_TEXT);
+
+export const saveLookbookText = (text: LookbookText) =>
+  saveSectionContent("lookbook", text);
 
 export interface LookbookLook {
   slot: number;

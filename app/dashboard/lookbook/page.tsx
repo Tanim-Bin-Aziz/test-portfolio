@@ -1,8 +1,14 @@
 import { ImagePlus } from "lucide-react";
-import { getLookbookLooks, LOOKBOOK_MIGRATION } from "@/lib/lookbook";
+import {
+  getLookbookLooks,
+  getLookbookText,
+  LOOKBOOK_MIGRATION,
+  LOOKBOOK_TEXT_FIELDS,
+} from "@/lib/lookbook";
+import { HERO_MIGRATION } from "@/lib/hero";
 import DirectFileInput from "@/components/dashboard/DirectFileInput";
 import UploadSubmit from "@/components/dashboard/UploadSubmit";
-import { saveLookbookAction } from "./actions";
+import { saveLookbookAction, saveLookbookTextAction } from "./actions";
 
 const fieldClass =
   "w-full rounded-lg border border-cream/10 bg-bg/60 px-3.5 py-2.5 text-sm text-cream placeholder:text-cream/30 outline-none transition-colors focus:border-[#e7a08b]";
@@ -18,7 +24,10 @@ export default async function LookbookManagementPage({
   searchParams: Promise<{ saved?: string; error?: string }>;
 }) {
   const { saved, error } = await searchParams;
-  const looks = await getLookbookLooks();
+  const [looks, content] = await Promise.all([
+    getLookbookLooks(),
+    getLookbookText(),
+  ]);
 
   return (
     <div className="mx-auto max-w-5xl">
@@ -27,8 +36,8 @@ export default async function LookbookManagementPage({
           Lookbook
         </h1>
         <p className="mt-1.5 text-sm text-cream/45">
-          The five fanned cards in the homepage &ldquo;Designed to make an
-          entrance.&rdquo; section. Upload a new image to replace a card, or
+          The title, text and five fanned cards of the homepage lookbook
+          section. Clear a text field to hide it. Upload a new image to replace a card, or
           clear its URL to go back to the default image. Portrait (3:4) images
           fit best.
         </p>
@@ -50,6 +59,52 @@ export default async function LookbookManagementPage({
           {error}
         </p>
       )}
+
+      <form
+        action={saveLookbookTextAction}
+        className="mt-8 rounded-xl border border-cream/10 bg-card p-5"
+      >
+        <h2 className="text-sm font-semibold text-cream">Title & text</h2>
+        <p className="mt-1 text-xs text-cream/30">
+          If saving text fails, run the SQL in{" "}
+          <code className="text-[#e7a08b]">{HERO_MIGRATION}</code> first.
+        </p>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          {LOOKBOOK_TEXT_FIELDS.map((field) => (
+            <div
+              key={field.key}
+              className={"multiline" in field ? "sm:col-span-2" : undefined}
+            >
+              <label className={labelClass} htmlFor={field.key}>
+                {field.label}
+              </label>
+              {"multiline" in field ? (
+                <textarea
+                  id={field.key}
+                  name={field.key}
+                  rows={4}
+                  defaultValue={content[field.key]}
+                  className={fieldClass}
+                />
+              ) : (
+                <input
+                  id={field.key}
+                  name={field.key}
+                  defaultValue={content[field.key]}
+                  className={fieldClass}
+                />
+              )}
+            </div>
+          ))}
+        </div>
+        <div className="mt-5">
+          <UploadSubmit
+            idleLabel="Save text"
+            pendingLabel="Saving…"
+            className="inline-flex items-center gap-2 rounded-full bg-[#e7a08b] px-6 py-2.5 text-sm font-semibold text-bg transition-colors hover:bg-[#9cc163]"
+          />
+        </div>
+      </form>
 
       <form action={saveLookbookAction} className="mt-8 space-y-4">
         {looks.map((look) => (

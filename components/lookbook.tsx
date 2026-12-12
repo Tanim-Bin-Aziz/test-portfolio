@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
+import type { LookbookText } from "@/lib/lookbook";
 
 /* The five cards come from the dashboard (Lookbook page); slots without an
    upload fall back to the bundled /lookbook/0N.png images. */
@@ -16,7 +17,13 @@ const POSITIONS = [
   "z-10 delay-200 [--x:125px] [--y:-28px] [--r:4deg] [--s:0.78] sm:[--x:185px] sm:[--y:-38px] sm:[--r:4deg] sm:[--s:0.82] lg:[--x:340px] lg:[--y:-48px] lg:[--r:4deg] lg:[--s:0.85] xl:[--x:440px] xl:[--y:-55px] xl:[--r:4deg] xl:[--s:0.86]",
 ];
 
-export function Lookbook({ looks }: { looks: LookbookCard[] }) {
+export function Lookbook({
+  looks,
+  text,
+}: {
+  looks: LookbookCard[];
+  text: LookbookText;
+}) {
   const fanRef = useRef<HTMLDivElement>(null);
   const [stage, setStage] = useState(1);
 
@@ -68,19 +75,17 @@ export function Lookbook({ looks }: { looks: LookbookCard[] }) {
       <div className="relative mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-10">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
           <h2 className="order-1 text-[clamp(2.3rem,5.4vw,4.8rem)] leading-[0.95] font-light tracking-[-0.045em] text-ivory lg:order-2 lg:col-span-7 lg:text-right">
-            Designed to make
-            <span className="block text-coral italic">an entrance.</span>
+            {text.heading}
+            <span className="block text-coral italic">{text.headingAccent}</span>
           </h2>
 
           <div className="order-2 max-w-md lg:order-1 lg:col-span-5">
             <p className="flex items-center gap-3 text-[9px] tracking-[0.3em] text-ivory/45 uppercase">
               <span className="h-px w-8 bg-coral/70" />
-              The Collection / 2026
+              {text.eyebrow}
             </p>
             <p className="mt-5 text-sm leading-relaxed text-ivory/55 sm:text-[15px]">
-              At Bithi Akter, we craft dresses that move with grace and speak
-              with style. From sculptural eveningwear to modern silhouettes —
-              designed to make every wearer feel effortlessly beautiful.
+              {text.description}
             </p>
           </div>
         </div>
@@ -127,13 +132,13 @@ export function Lookbook({ looks }: { looks: LookbookCard[] }) {
 
         <div className="mt-10 flex flex-col gap-4 border-t border-ivory/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[9px] tracking-[0.24em] text-ivory/35 uppercase">
-            Five looks · One point of view
+            {text.footnote}
           </p>
           <a
             href="#contact"
             className="group inline-flex items-center gap-2 text-[10px] tracking-[0.2em] text-ivory/65 uppercase transition-colors hover:text-coral"
           >
-            Enquire about a look
+            {text.enquireLabel}
             <ArrowUpRight className="size-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </a>
         </div>
