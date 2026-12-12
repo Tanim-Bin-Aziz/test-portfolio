@@ -52,7 +52,7 @@ export function SiteFooter() {
           </a>
         </div>
 
-        <div className="grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8 lg:py-14">
+        <div className="grid gap-10 py-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           <div className="sm:col-span-2 lg:col-span-5">
             <a
               href="/"
@@ -87,19 +87,19 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          <nav aria-label="Footer" className="lg:col-span-3 lg:col-start-7">
+          <nav aria-label="Footer" className="lg:col-span-4 lg:col-start-6">
             <p className="text-[9px] tracking-[0.28em] text-ivory/35 uppercase">
               Explore
             </p>
-            <ul className="mt-5 space-y-3">
+            <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1">
               {exploreLinks.map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="group inline-flex items-center gap-2 text-sm text-ivory/65 transition-colors hover:text-ivory"
+                    className="group relative inline-block py-1 text-sm text-ivory/65 transition-colors hover:text-ivory"
                   >
-                    <span className="h-px w-0 bg-coral transition-all duration-300 group-hover:w-3" />
                     {link.label}
+                    <span className="absolute bottom-0 left-0 h-px w-0 bg-coral transition-all duration-300 group-hover:w-full" />
                   </a>
                 </li>
               ))}
