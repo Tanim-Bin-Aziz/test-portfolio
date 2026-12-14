@@ -9,6 +9,7 @@ import {
   ChevronDown,
   Eye,
   EyeOff,
+  FileUp,
   GripVertical,
   ImagePlus,
   Loader2,
@@ -274,9 +275,10 @@ export default function ProfileEditor({ profile }: { profile: ProfileData }) {
    * Images go straight to R2 from the browser, so the draft JSON only ever
    * holds final URLs (no files ride along with the form).
    */
-  async function uploadImage(
+  async function uploadFile(
     key: string,
     file: File,
+    kind: "image" | "pdf",
     folder: string,
     apply: (url: string) => void,
   ) {
@@ -284,10 +286,10 @@ export default function ProfileEditor({ profile }: { profile: ProfileData }) {
     setUploadError(null);
 
     try {
-      apply(await uploadFileDirect(file, "image", folder));
+      apply(await uploadFileDirect(file, kind, folder));
     } catch (error) {
       setUploadError(
-        error instanceof Error ? error.message : "Image upload failed.",
+        error instanceof Error ? error.message : "Upload failed.",
       );
     } finally {
       setUploadingKey(null);
@@ -302,7 +304,8 @@ export default function ProfileEditor({ profile }: { profile: ProfileData }) {
   };
 
   const resetDefaults = () => {
-    setDraft(clone(DEFAULT_PROFILE));
+    // "Defaults" resets the written content; the uploaded CV is kept.
+    setDraft((prev) => ({ ...clone(DEFAULT_PROFILE), cvUrl: prev.cvUrl }));
     setLogoPreview(DEFAULT_PROFILE.avatar);
     setFileName("");
     if (fileRef.current) fileRef.current.value = "";
@@ -367,7 +370,7 @@ export default function ProfileEditor({ profile }: { profile: ProfileData }) {
           <button
             type="submit"
             form="profile-form"
-            disabled={isPending}
+            disabled={isPending || uploadingKey !== null}
             className="inline-flex items-center gap-2 rounded-full bg-[#e7a08b] px-5 py-2 text-xs font-semibold text-bg transition-colors hover:bg-[#9cc163] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isPending ? (
@@ -432,7 +435,7 @@ export default function ProfileEditor({ profile }: { profile: ProfileData }) {
                   const file = e.target.files?.[0];
                   if (!file) return;
                   setFileName(file.name);
-                  void uploadImage("logo", file, "profile", (url) => {
+                  void uploadFile("logo", file, "image", "profile", (url) => {
                     setLogoPreview(url);
                     setDraft((prev) => ({ ...prev, avatar: url }));
                   });
@@ -654,6 +657,64 @@ export default function ProfileEditor({ profile }: { profile: ProfileData }) {
           </Field>
         </Panel>
 
+        {/* ── CV ── */}
+        <Panel
+          title="CV (PDF)"
+          hint="Shown in a viewer at the bottom of /profile — press Save changes after uploading"
+        >
+          <label
+            htmlFor="cv-file"
+            className="flex w-fit cursor-pointer items-center gap-2.5 rounded-lg border border-dashed border-cream/15 px-4 py-2.5 text-sm text-cream/50 transition-colors hover:border-[#e7a08b] hover:text-[#e7a08b]"
+          >
+            {uploadingKey === "cv" ? (
+              <>
+                <Loader2 size={15} className="animate-spin" /> Uploading…
+              </>
+            ) : (
+              <>
+                <FileUp size={15} />
+                {draft.cvUrl ? "Replace PDF" : "Upload PDF"}
+              </>
+            )}
+          </label>
+          <input
+            id="cv-file"
+            type="file"
+            accept="application/pdf,.pdf"
+            className="hidden"
+            disabled={uploadingKey !== null}
+            onChange={(e) => {
+              const file = e.target.files?.[0];
+              // lets the same file be picked again after a failed upload
+              e.target.value = "";
+              if (!file) return;
+              if (!file.name.toLowerCase().endsWith(".pdf")) {
+                setUploadError("The CV must be a PDF file.");
+                return;
+              }
+              void uploadFile("cv", file, "pdf", "cv", (url) =>
+                setDraft((p) => ({ ...p, cvUrl: url })),
+              );
+            }}
+          />
+
+          {draft.cvUrl ? (
+            <div className="flex items-center gap-3">
+              <a
+                href={draft.cvUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-w-0 truncate text-xs text-[#e7a08b] underline"
+              >
+                {draft.cvUrl.split("/").pop()}
+              </a>
+              <RemoveBtn onClick={() => set("cvUrl", "")} />
+            </div>
+          ) : (
+            <p className="text-xs text-cream/30">No CV uploaded.</p>
+          )}
+        </Panel>
+
         {/* ── About ── */}
         <Panel title="About Me" hint="One textarea per paragraph">
           <div className="space-y-3">
@@ -772,9 +833,10 @@ export default function ProfileEditor({ profile }: { profile: ProfileData }) {
                       onChange={(e) => {
                         const file = e.target.files?.[0];
                         if (!file) return;
-                        void uploadImage(
+                        void uploadFile(
                           `skill-${ci}`,
                           file,
+                          "image",
                           "profile-skills",
                           (url) =>
                             setDraft((p) => ({
@@ -879,9 +941,10 @@ export default function ProfileEditor({ profile }: { profile: ProfileData }) {
                           onChange={(e) => {
                             const file = e.target.files?.[0];
                             if (!file) return;
-                            void uploadImage(
+                            void uploadFile(
                               `skill-tag-${ci}-${ii}`,
                               file,
+                              "image",
                               "profile-skills",
                               (url) =>
                                 setDraft((p) => {
@@ -1027,9 +1090,10 @@ export default function ProfileEditor({ profile }: { profile: ProfileData }) {
                     onChange={(e) => {
                       const file = e.target.files?.[0];
                       if (!file) return;
-                      void uploadImage(
+                      void uploadFile(
                         `software-${i}`,
                         file,
+                        "image",
                         "profile-skills",
                         (url) =>
                           setDraft((p) => ({

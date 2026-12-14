@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import type { IconType } from "react-icons";
 import Nav from "@/components/Nav";
+import CvViewer from "@/components/profile/CvViewer";
 import { loadFullIconMap, type IconMap } from "@/lib/icons";
 import {
   PROFILE_SECTIONS,
@@ -759,6 +760,19 @@ export default function ProfileView({ profile }: { profile: ProfileData }) {
                   ● {profile.status}
                 </p>
 
+                {profile.cvUrl && (
+                  <a
+                    href="#cv"
+                    className="mt-3 inline-block rounded-full px-4 py-1.5 text-xs font-semibold"
+                    style={{
+                      backgroundColor: theme.primary,
+                      color: theme.primaryForeground,
+                    }}
+                  >
+                    View CV
+                  </a>
+                )}
+
                 <div className="flex flex-wrap justify-center md:justify-start gap-2 mt-4">
                   {profile.socialLinks.map((link) => (
                     <SocialIconButton
@@ -824,6 +838,20 @@ export default function ProfileView({ profile }: { profile: ProfileData }) {
               ))}
             </div>
           </div>
+
+          {profile.cvUrl && (
+            <div id="cv" className="scroll-mt-24 lg:scroll-mt-28">
+              <SectionCard theme={theme}>
+                <SectionLabel theme={theme}>Curriculum Vitae</SectionLabel>
+                <CvViewer
+                  key={profile.cvUrl}
+                  url={profile.cvUrl}
+                  fileName={`${profile.name.trim().replace(/\s+/g, "-")}-CV.pdf`}
+                  theme={theme}
+                />
+              </SectionCard>
+            </div>
+          )}
 
           <p
             className="text-center text-xs py-4"

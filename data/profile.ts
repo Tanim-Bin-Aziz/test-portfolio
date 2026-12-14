@@ -180,6 +180,8 @@ export interface ProfileSocial {
 
 export interface ProfileData {
   avatar: string;
+  /** Public URL of the uploaded CV PDF; the viewer on /profile is hidden without it. */
+  cvUrl?: string;
   name: string;
   title: string;
   status: string;
