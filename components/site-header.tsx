@@ -10,7 +10,7 @@ const links = [
   { label: "Portfolio", href: "/portfolio" },
   { label: "Gallery", href: "/image/gallery" },
   { label: "Films", href: "/video" },
-  { label: "About", href: "/profile" },
+  { label: "CV", href: "/profile" },
   { label: "Contact", href: "/#contact" },
 ];
 
