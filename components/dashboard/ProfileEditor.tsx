@@ -660,7 +660,7 @@ export default function ProfileEditor({ profile }: { profile: ProfileData }) {
         {/* ── CV ── */}
         <Panel
           title="CV (PDF)"
-          hint="Shown in a viewer at the bottom of /profile — press Save changes after uploading"
+          hint="Used on /profile only when no CV is uploaded under About Cards — press Save changes after uploading"
         >
           <label
             htmlFor="cv-file"

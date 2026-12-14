@@ -54,6 +54,7 @@ export async function addCvDocument(
   if (!id) return { error: error ?? "Could not save the CV." };
 
   revalidatePath("/about/cv");
+  revalidatePath("/profile");
   revalidatePath("/dashboard/about");
   redirect("/dashboard/about?saved=cv");
 }
@@ -85,6 +86,7 @@ export async function editCvDocument(
   if (!ok) return { error: error ?? "Could not update the CV." };
 
   revalidatePath("/about/cv");
+  revalidatePath("/profile");
   revalidatePath("/dashboard/about");
   redirect("/dashboard/about?saved=cv");
 }
@@ -103,5 +105,6 @@ export async function removeCvDocument(formData: FormData) {
   await deleteCvDocument(cvId);
 
   revalidatePath("/about/cv");
+  revalidatePath("/profile");
   revalidatePath("/dashboard/about");
 }
